@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <title>Félicitations ! — jecontacte</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        color: #111827;
+        background: #f5f9ff;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-width: 320px;
+        min-height: 100vh;
+        margin: 0;
+        display: grid;
+        place-items: center;
+        padding: 48px 20px;
+        background:
+          radial-gradient(ellipse at 12% 18%, rgb(37 99 235 / 10%), transparent 32%),
+          radial-gradient(ellipse at 88% 82%, rgb(37 99 235 / 8%), transparent 30%),
+          #f5f9ff;
+      }
+
+      main {
+        width: min(100%, 520px);
+      }
+
+      .brand {
+        margin: 0 0 20px;
+        color: #1d4ed8;
+        font-size: 1.8rem;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        text-align: center;
+      }
+
+      .brand-prefix {
+        color: #111827;
+      }
+
+      .card {
+        padding: clamp(28px, 7vw, 48px);
+        border: 1px solid #dbeafe;
+        border-radius: 28px;
+        background: rgb(255 255 255 / 92%);
+        box-shadow: 0 24px 70px rgb(17 24 39 / 12%);
+        animation: card-enter 650ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+      }
+
+      .celebration {
+        width: 68px;
+        height: 68px;
+        margin: 0 auto 20px;
+        display: grid;
+        place-items: center;
+        border-radius: 22px;
+        position: relative;
+        background: #eff6ff;
+        color: #2563eb;
+        font-size: 2.5rem;
+        animation: celebrate-bob 2.4s ease-in-out 650ms infinite;
+      }
+
+      .celebration::before,
+      .celebration::after {
+        position: absolute;
+        color: #1d4ed8;
+        font-size: 1rem;
+        content: "✦";
+        animation: sparkle 1.8s ease-in-out infinite alternate;
+      }
+
+      .celebration::before {
+        top: 1px;
+        right: 4px;
+      }
+
+      .celebration::after {
+        bottom: 1px;
+        left: 3px;
+        font-size: 0.75rem;
+        animation-delay: 400ms;
+      }
+
+      h1 {
+        margin: 0;
+        color: #111827;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(2.2rem, 8vw, 3rem);
+        font-weight: 700;
+        letter-spacing: -0.04em;
+        text-align: center;
+      }
+
+      .intro {
+        max-width: 360px;
+        margin: 12px auto 30px;
+        color: #334155;
+        line-height: 1.65;
+        text-align: center;
+      }
+
+      h2 {
+        margin: 0 0 20px;
+        font-size: 1.1rem;
+        font-weight: 700;
+      }
+
+      form {
+        display: grid;
+        gap: 16px;
+      }
+
+      .name-fields {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      label {
+        display: grid;
+        gap: 7px;
+        color: #111827;
+        font-size: 0.9rem;
+        font-weight: 650;
+      }
+
+      input {
+        width: 100%;
+        min-height: 48px;
+        padding: 11px 13px;
+        border: 1px solid #cbdcf8;
+        border-radius: 12px;
+        outline: none;
+        background: #fff;
+        color: #111827;
+        font: inherit;
+        font-size: 1rem;
+        transition: border-color 150ms ease, box-shadow 150ms ease;
+      }
+
+      input::placeholder {
+        color: #64748b;
+      }
+
+      input:focus {
+        border-color: #2563eb;
+        box-shadow: 0 0 0 3px rgb(37 99 235 / 16%);
+      }
+
+      button {
+        min-height: 52px;
+        margin-top: 6px;
+        border: 0;
+        border-radius: 14px;
+        background: #2563eb;
+        color: #fff;
+        cursor: pointer;
+        font: inherit;
+        font-size: 1rem;
+        font-weight: 700;
+        transition: background 150ms ease, transform 150ms ease;
+      }
+
+      button:hover {
+        transform: translateY(-1px);
+        background: #1d4ed8;
+      }
+
+      button:focus-visible {
+        outline: 3px solid #93c5fd;
+        outline-offset: 3px;
+      }
+
+      .form-status {
+        min-height: 1.5em;
+        margin: 0;
+        color: #334155;
+        font-size: 0.9rem;
+        line-height: 1.5;
+        text-align: center;
+      }
+
+      @media (max-width: 420px) {
+        .name-fields {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @keyframes card-enter {
+        from {
+          opacity: 0;
+          transform: translateY(18px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes celebrate-bob {
+        0%, 100% {
+          transform: translateY(0) rotate(0);
+        }
+        50% {
+          transform: translateY(-5px) rotate(5deg);
+        }
+      }
+
+      @keyframes sparkle {
+        from {
+          opacity: 0.45;
+          transform: scale(0.75) rotate(-15deg);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1.15) rotate(15deg);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="brand"><span class="brand-prefix">je</span>contacte</p>
+      <section class="card" aria-labelledby="page-title">
+        <div class="celebration" aria-hidden="true">✦</div>
+        <h1 id="page-title">Félicitations&nbsp;!</h1>
+        <p class="intro">Une belle aventure commence. Quelques informations et votre cadeau sera prêt&nbsp;!</p>
+
+        <h2>Vos coordonnées</h2>
+        <form id="profile-form">
+          <div class="name-fields">
+            <label for="first-name">
+              Prénom
+              <input id="first-name" name="prenom" type="text" autocomplete="given-name" placeholder="Votre prénom" required>
+            </label>
+            <label for="last-name">
+              Nom
+              <input id="last-name" name="nom" type="text" autocomplete="family-name" placeholder="Votre nom" required>
+            </label>
+          </div>
+          <label for="address">
+            Adresse
+            <input id="address" name="adresse" type="text" autocomplete="street-address" placeholder="Votre adresse" required>
+          </label>
+          <label for="phone">
+            Numéro de téléphone
+            <input id="phone" name="telephone" type="tel" autocomplete="tel" placeholder="Votre numéro de téléphone" required>
+          </label>
+          <button type="submit">Envoyer</button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+    <script>
+      const profileForm = document.querySelector("#profile-form");
+      const formStatus = document.querySelector("#form-status");
+
+      profileForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        formStatus.textContent = "Le formulaire d’envoi n’est pas encore connecté à un service.";
+      });
+    </script>
+  </body>
+</html>
