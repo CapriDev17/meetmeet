@@ -279,7 +279,21 @@
 
       profileForm.addEventListener("submit", (event) => {
         event.preventDefault();
-        formStatus.textContent = "Le formulaire d’envoi n’est pas encore connecté à un service.";
+
+        const formData = new FormData(profileForm);
+        const body = [
+          `Prénom : ${formData.get("prenom")}`,
+          `Nom : ${formData.get("nom")}`,
+          `Adresse : ${formData.get("adresse")}`,
+          `Numéro de téléphone : ${formData.get("telephone")}`
+        ].join("\n");
+        const params = new URLSearchParams({
+          subject: "Nouvelles coordonnées",
+          body
+        });
+
+        formStatus.textContent = "Votre application e-mail va s’ouvrir pour confirmer l’envoi.";
+        window.location.href = `mailto:contact@jecontactes.com?${params}`;
       });
     </script>
   </body>
