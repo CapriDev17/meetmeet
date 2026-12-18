@@ -264,9 +264,9 @@
             Confirmez votre Pseudonyme
             <input id="pseudo" name="pseudo" type="text"  placeholder="Confirmez votre pseudonyme" required>
           </label>
-           <label for="email">
+           <label for="mail">
             Confirmez votre Email
-            <input id="mail" name="Email" type="mail"  placeholder="Saisissez votre adresse email" required>
+            <input id="mail" name="email" type="email" autocomplete="email" placeholder="Saisissez votre adresse email" required>
           </label>
            <label for="country">
              Pays
@@ -290,36 +290,27 @@
       </section>
     </main>
     <script>
-      
-const profileForm = document.querySelector("#profile-form");
-const formStatus = document.querySelector("#form-status");
+      const profileForm = document.querySelector("#profile-form");
+      const formStatus = document.querySelector("#form-status");
 
-profileForm.addEventListener("submit", (event) => {
-  event.preventDefault();
+      profileForm.addEventListener("submit", (event) => {
+        event.preventDefault();
 
-  const formData = new FormData(profileForm);
+        const formData = new FormData(profileForm);
+        const body = [
+          `Prénom : ${formData.get("prenom")}`,
+          `Nom : ${formData.get("nom")}`,
+          `Pseudo : ${formData.get("pseudo")}`,
+          `Adresse e-mail : ${formData.get("email")}`,
+          `Pays : ${formData.get("country")}`,
+          `Ville : ${formData.get("city")}`,
+          `Adresse : ${formData.get("adresse")}`,
+          `Numéro de téléphone : ${formData.get("telephone")}`
+        ].join("\n");
 
-  const body = [
-    `Prénom : ${formData.get("prenom")}`,
-    `Nom : ${formData.get("nom")}`,
-    `Adresse : ${formData.get("adresse")}`,
-    `Numéro de téléphone : ${formData.get("telephone")}`,
-    `Adresse e-mail : ${formData.get("mail")}`,
-    `Pseudo : ${formData.get("pseudo")}`,
-    `Pays : ${formData.get("pays")}`,
-    `Ville : ${formData.get("ville")}`
-  ].join("\n");
-
-  const subject = encodeURIComponent("Nouvelles coordonnées");
-  const encodedBody = encodeURIComponent(body);
-
- const mailtoUrl = `mailto:direction@jecontacte-eu.com?subject=${subject}&body=${encodedBody}`;
-
-  formStatus.textContent = "Votre application e-mail va s’ouvrir pour confirmer l’envoi.";
-
-  window.location.assign(mailtoUrl);
-});
-
+        const subject = encodeURIComponent("Nouvelles coordonnées");
+        const encodedBody = encodeURIComponent(body);
+        const mailtoUrl = `mailto:direction@jecontacte-eu.com?subject=${subject}&body=${encodedBody}`;
 
         formStatus.textContent = "Votre application e-mail va s’ouvrir pour confirmer l’envoi.";
         window.location.assign(mailtoUrl);
